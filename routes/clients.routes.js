@@ -8,8 +8,6 @@ const {
   createClient,
   updateClient,
   deleteClient,
-  updateUserRole,
-  getAllUsers,
 } = require('../controllers/clients.controller');
 
 /**
@@ -18,7 +16,7 @@ const {
  *   get:
  *     summary: Obtener lista de clientes
  *     description: Obtiene todos los clientes registrados (usuarios con rol cliente)
- *     tags: [Usuarios]
+ *     tags: [Clientes]
  *     security:
  *       - bearerAuth: []
  *     responses:
@@ -46,29 +44,11 @@ router.get('/', verifyToken, checkRole('admin', 'empleado'), getClients);
 
 /**
  * @swagger
- * /clients/all-users:
- *   get:
- *     summary: Obtener todos los usuarios (para gestión de roles - solo admin)
- *     tags: [Usuarios]
- *     security:
- *       - bearerAuth: []
- *     responses:
- *       200:
- *         description: Lista de todos los usuarios obtenida exitosamente
- *       401:
- *         description: Token no válido
- *       403:
- *         description: Acceso denegado - Solo admin
- */
-router.get('/all-users', verifyToken, checkRole('admin'), getAllUsers);
-
-/**
- * @swagger
  * /clients:
  *   post:
  *     summary: Crear nuevo cliente
  *     description: Crea un nuevo cliente en el sistema (solo admin/empleado)
- *     tags: [Usuarios]
+ *     tags: [Clientes]
  *     security:
  *       - bearerAuth: []
  *     requestBody:
@@ -132,7 +112,7 @@ router.post('/', verifyToken, checkRole('admin', 'empleado'), createClient);
  *   put:
  *     summary: Actualizar cliente
  *     description: Actualiza los datos de un cliente existente (solo admin/empleado)
- *     tags: [Usuarios]
+ *     tags: [Clientes]
  *     security:
  *       - bearerAuth: []
  *     parameters:
@@ -175,7 +155,7 @@ router.put('/:id', verifyToken, checkRole('admin', 'empleado'), updateClient);
  *   delete:
  *     summary: Eliminar cliente
  *     description: Elimina un cliente del sistema (solo admin)
- *     tags: [Usuarios]
+ *     tags: [Clientes]
  *     security:
  *       - bearerAuth: []
  *     parameters:
@@ -203,41 +183,5 @@ router.put('/:id', verifyToken, checkRole('admin', 'empleado'), updateClient);
  */
 // solo admin elimina
 router.delete('/:id', verifyToken, checkRole('admin'), deleteClient);
-
-/**
- * @swagger
- * /clients/{id}/rol:
- *   put:
- *     summary: Actualizar rol de usuario (solo admin)
- *     tags: [Usuarios]
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: integer
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               rol:
- *                 type: string
- *                 enum: [admin, empleado, cliente]
- *     responses:
- *       200:
- *         description: Rol actualizado exitosamente
- *       400:
- *         description: Rol inválido
- *       404:
- *         description: Usuario no encontrado
- *       403:
- *         description: Acceso denegado - Solo admin
- */
-router.put('/:id/rol', verifyToken, checkRole('admin'), updateUserRole);
 
 module.exports = router;

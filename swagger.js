@@ -482,7 +482,11 @@ const options = {
       },
       {
         name: 'Usuarios', 
-        description: 'Gestión de usuarios y roles',
+        description: 'Gestión de usuarios y roles (Admin)',
+      },
+      {
+        name: 'Clientes',
+        description: 'Gestión de clientes del hotel',
       },
       {
         name: 'Habitaciones',
@@ -492,17 +496,14 @@ const options = {
         name: 'Reservas',
         description: 'Sistema de reservas',
       },
-      {
-        name: 'Usuarios',
-        description: 'Gestión de usuarios y perfiles',
-      },
     ],
   },
   apis: [
     './routes/auth.routes.js',
     './routes/rooms.routes.js', 
     './routes/reservations.routes.js', 
-    './routes/clients.routes.js'
+    './routes/clients.routes.js',
+    './routes/users.routes.js'
   ],
 };
 
