@@ -130,6 +130,11 @@ const options = {
               description: 'Disponibilidad de la habitación',
               example: true,
             },
+            url_imagen: {
+              type: 'string',
+              description: 'URL de la imagen de la habitación',
+              example: 'https://example.com/images/room101.jpg',
+            },
             createdAt: {
               type: 'string',
               format: 'date-time',

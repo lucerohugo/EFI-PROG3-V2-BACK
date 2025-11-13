@@ -12,7 +12,8 @@ module.exports = (sequelize, DataTypes) => {
     numero_habitacion: { type: DataTypes.INTEGER, allowNull: false, unique: true },
     tipo:              { type: DataTypes.STRING,  allowNull: false }, // 'individual' | 'doble' | 'suite'
     precio_noche:      { type: DataTypes.DECIMAL(10, 2), allowNull: false },
-    disponible:        { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: true }
+    disponible:        { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: true },
+    url_imagen:        { type: DataTypes.STRING,  allowNull: true }
   }, {
     sequelize,
     modelName: 'Habitacion',
